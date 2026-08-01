@@ -1,0 +1,23 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" fill="#1a1410"/>
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#78350f" stroke-width="2" opacity="0.4"/>
+
+  <!-- Anillo de tuerca -->
+  <circle cx="70" cy="120" r="22" fill="none" stroke="#a8a29e" stroke-width="8"/>
+  <circle cx="70" cy="120" r="22" fill="none" stroke="#57534e" stroke-width="2"/>
+
+  <!-- Gema de cristal encontrado -->
+  <path d="M130 60 L145 75 L138 100 L122 100 L115 75 Z" fill="#22d3ee" stroke="#0e7490" stroke-width="2" opacity="0.85"/>
+  <path d="M130 60 L145 75 L130 80 Z" fill="#67e8f9" opacity="0.9"/>
+
+  <!-- Cadena de tapas de botella -->
+  <circle cx="90" cy="55" r="9" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+  <circle cx="110" cy="50" r="9" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+  <path d="M90 55 L110 50" stroke="#57534e" stroke-width="2" fill="none"/>
+
+  <!-- Destellos -->
+  <path d="M155 90 L158 95 L163 96 L158 99 L155 104 L152 99 L147 96 L152 95 Z" fill="#fbbf24"/>
+  <path d="M50 90 L52 93 L55 94 L52 96 L50 99 L48 96 L45 94 L48 93 Z" fill="#fbbf24" opacity="0.7"/>
+
+  <text x="100" y="185" font-family="monospace" font-size="10" fill="#d97706" text-anchor="middle" letter-spacing="1">CHATARRA VALIOSA</text>
+</svg>

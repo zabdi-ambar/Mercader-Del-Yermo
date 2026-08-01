@@ -1,0 +1,21 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" fill="#1a1410"/>
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#78350f" stroke-width="2" opacity="0.4"/>
+
+  <!-- Vestido/blusa rasgada -->
+  <path d="M70 55 L85 42 L100 50 L115 42 L130 55 L128 90 L140 155 L60 155 L72 90 Z"
+        fill="#4a2f3f" stroke="#d97706" stroke-width="2"/>
+
+  <!-- Cinturon con hebilla de chatarra -->
+  <rect x="75" y="95" width="50" height="8" fill="#57534e" stroke="#d97706" stroke-width="1"/>
+  <rect x="94" y="93" width="12" height="12" fill="#78350f" stroke="#d97706" stroke-width="1"/>
+
+  <!-- Rasgaduras -->
+  <path d="M80 120 L90 128 L82 138" fill="none" stroke="#1a1410" stroke-width="3"/>
+  <path d="M118 115 L110 123 L120 130" fill="none" stroke="#1a1410" stroke-width="3"/>
+
+  <!-- Remiendo -->
+  <rect x="60" y="130" width="16" height="12" fill="#78350f" stroke="#d97706" stroke-width="1.5" transform="rotate(-6 68 136)"/>
+
+  <text x="100" y="185" font-family="monospace" font-size="11" fill="#d97706" text-anchor="middle" letter-spacing="1">TRAPOS DEL YERMO</text>
+</svg>
