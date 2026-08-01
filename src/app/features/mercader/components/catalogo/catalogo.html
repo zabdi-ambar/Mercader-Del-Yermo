@@ -1,0 +1,60 @@
+<div class="max-w-7xl mx-auto p-6">
+  <h1 class="catalogo-titulo">&gt; INVENTARIO_DISPONIBLE</h1>
+
+  @if (objetos().length === 0) {
+    <p class="text-gray-400">Cargando inventario del yermo...</p>
+  } @else {
+    <div class="filtros-barra">
+      <div class="filtros-categorias">
+        @for (cat of categorias(); track cat) {
+          <button
+            class="filtro-boton"
+            [class.filtro-activo]="categoriaSeleccionada() === cat"
+            (click)="seleccionarCategoria(cat)">
+            {{ cat === 'Todas' ? 'Todas' : obtenerNombreCategoria(cat) }}
+          </button>
+        }
+      </div>
+
+      <input
+        type="text"
+        placeholder="Buscar en el inventario..."
+        class="filtro-busqueda"
+        [value]="busqueda()"
+        (input)="actualizarBusqueda($any($event.target).value)" />
+    </div>
+
+    @if (objetosFiltrados().length === 0) {
+      <p class="text-gray-400">No se encontraron objetos que coincidan con la búsqueda.</p>
+    } @else {
+      <div class="grid-mercader">
+        @for (objeto of objetosFiltrados(); track objeto.id) {
+          <p-card
+            styleClass="h-full"
+            [style.cursor]="'pointer'"
+            (click)="irADetalle(objeto.id)">
+            <ng-template #header>
+              <img [src]="objeto.imagen" [alt]="objeto.nombre" class="imagen-objeto" />
+            </ng-template>
+
+            <h3 class="font-semibold text-sm mb-2 line-clamp-2">{{ objeto.nombre }}</h3>
+            <p class="text-xs text-gray-400 mb-2 line-clamp-2">{{ objeto.descripcion }}</p>
+
+            <div class="flex items-center gap-2 mb-2">
+              <p-rating [ngModel]="objeto.condicion.rate" [readonly]="true" />
+              <span class="text-xs text-amber-600">{{ obtenerCondicion(objeto.condicion.rate) }}</span>
+            </div>
+
+            <p class="text-lg font-bold text-amber-500 mb-1">{{ objeto.precioCaps }} Caps</p>
+            <p class="text-xs text-gray-500 mb-3">Stock: {{ objeto.stock }}</p>
+
+            <p-button
+              label="Agregar"
+              styleClass="w-full"
+              (onClick)="$event.stopPropagation(); agregarObjeto(objeto)" />
+          </p-card>
+        }
+      </div>
+    }
+  }
+</div>

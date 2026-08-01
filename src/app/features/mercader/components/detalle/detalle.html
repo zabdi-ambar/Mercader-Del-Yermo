@@ -1,0 +1,28 @@
+<div class="max-w-3xl mx-auto p-6">
+  <button class="detalle-volver" (click)="volver()">&lt; VOLVER AL MERCADER</button>
+
+  @if (cargando()) {
+    <p class="detalle-cargando">Consultando registros del yermo...</p>
+  } @else if (objeto(); as obj) {
+    <div class="detalle-contenedor">
+      <img [src]="obj.imagen" [alt]="obj.nombre" class="detalle-imagen" />
+
+      <div class="detalle-info">
+        <h1 class="detalle-nombre">{{ obj.nombre }}</h1>
+        <p class="detalle-descripcion">{{ obj.descripcion }}</p>
+
+        <div class="detalle-rating">
+          <p-rating [ngModel]="obj.condicion.rate" [readonly]="true" />
+          <span class="detalle-condicion">{{ obtenerCondicion(obj.condicion.rate) }}</span>
+        </div>
+
+        <p class="detalle-precio">{{ obj.precioCaps }} Caps</p>
+        <p class="detalle-stock">Existencias: {{ obj.stock }}</p>
+
+        <p-button label="Agregar al Inventario" styleClass="w-full" (onClick)="agregar()" />
+      </div>
+    </div>
+  } @else {
+    <p class="detalle-cargando">No se encontró ese objeto en el inventario del mercader.</p>
+  }
+</div>

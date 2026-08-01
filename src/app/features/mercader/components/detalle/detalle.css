@@ -1,0 +1,81 @@
+.detalle-volver {
+  font-family: 'Courier New', monospace;
+  background: none;
+  border: none;
+  color: #39ff14;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0;
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+}
+
+.detalle-volver:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.detalle-cargando {
+  color: #9ca3af;
+  font-family: 'Courier New', monospace;
+}
+
+.detalle-contenedor {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.detalle-imagen {
+  width: 280px;
+  height: 280px;
+  object-fit: contain;
+  background-color: #0a0f0a;
+  border: 1px solid rgba(57, 255, 20, 0.3);
+  flex-shrink: 0;
+}
+
+.detalle-info {
+  flex: 1;
+  min-width: 250px;
+}
+
+.detalle-nombre {
+  font-family: 'Courier New', monospace;
+  color: #39ff14;
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 0 5px rgba(57, 255, 20, 0.5);
+}
+
+.detalle-descripcion {
+  color: #d6d3d1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.detalle-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.detalle-condicion {
+  color: #b45309;
+  font-size: 0.85rem;
+}
+
+.detalle-precio {
+  color: #f59e0b;
+  font-size: 1.75rem;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.detalle-stock {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+}

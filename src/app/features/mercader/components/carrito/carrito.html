@@ -1,0 +1,48 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="carrito-header">
+    <button class="carrito-volver" (click)="volverAlCatalogo()">&lt; VOLVER AL MERCADER</button>
+  </div>
+
+  <h1 class="carrito-titulo">&gt; INVENTARIO_DEL_JUGADOR</h1>
+  <p class="carrito-saldo">Saldo actual: {{ saldoCaps() }} Caps</p>
+
+  @if (items().length === 0) {
+    <p class="carrito-vacio">Tu inventario está vacío. Ve al mercader y consigue algo de equipo.</p>
+  } @else {
+    <div class="carrito-lista">
+      @for (item of items(); track item.objeto.id) {
+        <div class="carrito-item">
+          <img [src]="item.objeto.imagen" [alt]="item.objeto.nombre" class="carrito-imagen" />
+
+          <div class="carrito-info">
+            <h3 class="carrito-nombre">{{ item.objeto.nombre }}</h3>
+            <p class="carrito-precio">{{ item.objeto.precioCaps }} Caps c/u</p>
+          </div>
+
+          <div class="carrito-controles">
+            <button class="carrito-boton-cantidad" (click)="decrementar(item.objeto.id)">-</button>
+            <span class="carrito-cantidad">{{ item.cantidad }}</span>
+            <button class="carrito-boton-cantidad" (click)="incrementar(item.objeto.id)">+</button>
+          </div>
+
+          <p class="carrito-subtotal">{{ item.objeto.precioCaps * item.cantidad }} Caps</p>
+
+          <button class="carrito-eliminar" (click)="eliminar(item.objeto.id)">✕</button>
+        </div>
+      }
+    </div>
+
+    <div class="carrito-resumen">
+      <p class="carrito-total-items">Objetos totales: {{ totalItems() }}</p>
+      <p class="carrito-total-caps">Total: {{ subtotalCaps() }} Caps</p>
+      <p class="carrito-saldo-restante" [class.carrito-saldo-negativo]="saldoDisponible() < 0">
+        Saldo restante tras la compra: {{ saldoDisponible() }} Caps
+      </p>
+
+      <div class="carrito-acciones">
+        <p-button label="Pagar al Mercader" [disabled]="!puedePagar()" (onClick)="pagar()" />
+        <p-button label="Vaciar Inventario" severity="danger" [outlined]="true" (onClick)="vaciarInventario()" />
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,19 @@
+<nav class="navbar-yermo">
+  <div class="navbar-titulo">
+    <span class="navbar-prompt">&gt;</span>
+    <span>MERCADER_DEL_YERMO.exe</span>
+    <span class="navbar-cursor">_</span>
+  </div>
+
+  <div class="navbar-stats" (click)="irAlCarrito()" style="cursor: pointer">
+    <div class="navbar-badge">
+      <span class="navbar-label">INV</span>
+      <span class="navbar-valor">{{ totalItems() }}</span>
+    </div>
+
+    <div class="navbar-badge">
+      <span class="navbar-label">CAPS</span>
+      <span class="navbar-valor">{{ subtotalCaps() }}</span>
+    </div>
+  </div>
+</nav>ng
