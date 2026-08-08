@@ -19,6 +19,41 @@
         <p class="detalle-precio">{{ obj.precioCaps }} Caps</p>
         <p class="detalle-stock">Existencias: {{ obj.stock }}</p>
 
+        <div class="detalle-regateo">
+          <p class="detalle-regateo-titulo">
+            Negociar ({{ maxIntentosRegateo - obj.intentosRegateo }} intentos restantes)
+          </p>
+
+          <div class="detalle-regateo-botones">
+            <p-button
+              label="Intimidar"
+              styleClass="p-button-outlined p-button-danger"
+              [disabled]="obj.intentosRegateo >= maxIntentosRegateo"
+              (onClick)="regatear('intimidar')" />
+
+            <p-button
+              label="Halagar"
+              styleClass="p-button-outlined p-button-success"
+              [disabled]="obj.intentosRegateo >= maxIntentosRegateo"
+              (onClick)="regatear('halagar')" />
+
+            <p-button
+              label="Argumentar"
+              styleClass="p-button-outlined"
+              [disabled]="obj.intentosRegateo >= maxIntentosRegateo"
+              (onClick)="regatear('argumentar')" />
+          </div>
+
+          @if (mensajeRegateo(); as mensaje) {
+            <p
+              class="detalle-mensaje-regateo"
+              [class.exito]="exitoRegateo() === true"
+              [class.fallo]="exitoRegateo() === false">
+              {{ mensaje }}
+            </p>
+          }
+        </div>
+
         <p-button label="Agregar al Inventario" styleClass="w-full" (onClick)="agregar()" />
       </div>
     </div>

@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { RatingModule } from 'primeng/rating';
 import { ButtonModule } from 'primeng/button';
 import { FormsModule } from '@angular/forms';
-import { ObjetosYermoService } from '../../services/objetos-yermo.service';
+import { ObjetosYermoService, TacticaRegateo } from '../../services/objetos-yermo.service';
 import { CartService } from '../../services/cart';
 import { ObjetoYermo } from '../../models/objeto-yermo.interface';
 
@@ -21,6 +21,10 @@ export class DetalleComponent {
 
   objeto = signal<ObjetoYermo | null>(null);
   cargando = signal(true);
+
+  mensajeRegateo = signal<string | null>(null);
+  exitoRegateo = signal<boolean | null>(null);
+  maxIntentosRegateo = this.objetosService.MAX_INTENTOS_REGATEO;
 
   constructor() {
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -46,6 +50,16 @@ export class DetalleComponent {
     if (objeto) {
       this.cartService.add(objeto);
     }
+  }
+
+  regatear(tactica: TacticaRegateo): void {
+    const objeto = this.objeto();
+    if (!objeto) return;
+
+    const resultado = this.objetosService.regatear(objeto, tactica);
+    this.mensajeRegateo.set(resultado.mensaje);
+    this.exitoRegateo.set(resultado.exito);
+    this.objeto.set({ ...objeto });
   }
 
   volver(): void {

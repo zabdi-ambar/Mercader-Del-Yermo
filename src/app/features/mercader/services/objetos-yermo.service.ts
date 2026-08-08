@@ -23,6 +23,27 @@ interface VarianteTematica {
   descripcion: string;
 }
 
+interface ResultadoRegateo {
+  exito: boolean;
+  mensaje: string;
+}
+
+export type TacticaRegateo = 'intimidar' | 'halagar' | 'argumentar';
+
+interface ConfigTactica {
+  chanceExito: number;
+  descuentoMin: number;
+  descuentoMax: number;
+  recargoMin: number;
+  recargoMax: number;
+}
+
+const CONFIG_TACTICAS: Record<TacticaRegateo, ConfigTactica> = {
+  intimidar: { chanceExito: 0.35, descuentoMin: 0.20, descuentoMax: 0.35, recargoMin: 0.15, recargoMax: 0.25 },
+  halagar: { chanceExito: 0.65, descuentoMin: 0.05, descuentoMax: 0.15, recargoMin: 0.03, recargoMax: 0.08 },
+  argumentar: { chanceExito: 0.50, descuentoMin: 0.12, descuentoMax: 0.22, recargoMin: 0.08, recargoMax: 0.15 }
+};
+
 @Injectable({
   providedIn: 'root'
 })
@@ -31,6 +52,8 @@ export class ObjetosYermoService {
   private apiUrl = environment.apiUrl;
 
   private _cache = signal<ObjetoYermo[]>([]);
+
+  readonly MAX_INTENTOS_REGATEO = 3;
 
   private variantesRopaHombre: VarianteTematica[] = [
     {
@@ -213,7 +236,8 @@ export class ObjetosYermoService {
       categoria: producto.category,
       imagen: variante.imagen,
       condicion: producto.rating,
-      stock: Math.floor(Math.random() * 20) + 1
+      stock: Math.floor(Math.random() * 20) + 1,
+      intentosRegateo: 0
     };
   }
 
@@ -226,7 +250,8 @@ export class ObjetosYermoService {
       categoria: producto.category,
       imagen: producto.image,
       condicion: producto.rating,
-      stock: Math.floor(Math.random() * 20) + 1
+      stock: Math.floor(Math.random() * 20) + 1,
+      intentosRegateo: 0
     };
   }
 
@@ -235,5 +260,56 @@ export class ObjetosYermoService {
     if (rate < 3) return 'Desgastado';
     if (rate < 4) return 'Bueno';
     return 'Excelente';
+  }
+
+  regatear(objeto: ObjetoYermo, tactica: TacticaRegateo): ResultadoRegateo {
+    if (objeto.intentosRegateo >= this.MAX_INTENTOS_REGATEO) {
+      return {
+        exito: false,
+        mensaje: 'El mercader ya no está dispuesto a seguir negociando este objeto.'
+      };
+    }
+
+    objeto.intentosRegateo++;
+    const config = CONFIG_TACTICAS[tactica];
+    const exito = Math.random() < config.chanceExito;
+
+    if (exito) {
+      const descuento = config.descuentoMin + Math.random() * (config.descuentoMax - config.descuentoMin);
+      objeto.precioCaps = Math.max(1, Math.round(objeto.precioCaps * (1 - descuento)));
+      return {
+        exito: true,
+        mensaje: this.mensajeExito(tactica, objeto.precioCaps)
+      };
+    }
+
+    const recargo = config.recargoMin + Math.random() * (config.recargoMax - config.recargoMin);
+    objeto.precioCaps = Math.round(objeto.precioCaps * (1 + recargo));
+    return {
+      exito: false,
+      mensaje: this.mensajeFallo(tactica, objeto.precioCaps)
+    };
+  }
+
+  private mensajeExito(tactica: TacticaRegateo, precioNuevo: number): string {
+    switch (tactica) {
+      case 'intimidar':
+        return `El mercader retrocede intimidado y cede. Nuevo precio: ${precioNuevo} Caps.`;
+      case 'halagar':
+        return `Tus halagos funcionan. El mercader baja un poco el precio: ${precioNuevo} Caps.`;
+      case 'argumentar':
+        return `Tus argumentos son sólidos. El mercader acepta: ${precioNuevo} Caps.`;
+    }
+  }
+
+  private mensajeFallo(tactica: TacticaRegateo, precioNuevo: number): string {
+    switch (tactica) {
+      case 'intimidar':
+        return `El mercader no se deja intimidar y se enoja. Sube el precio a ${precioNuevo} Caps.`;
+      case 'halagar':
+        return `El mercader nota tu adulación fingida. Sube levemente el precio a ${precioNuevo} Caps.`;
+      case 'argumentar':
+        return `Tus argumentos no lo convencen. Sube el precio a ${precioNuevo} Caps.`;
+    }
   }
 }

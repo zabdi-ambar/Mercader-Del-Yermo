@@ -64,8 +64,16 @@ export class CatalogoComponent {
     return this.objetosService.obtenerNombreCondicion(rate);
   }
 
+ 
+  stockDisponible(objeto: ObjetoYermo): number {
+    const enCarrito = this.cartService.items().find(item => item.objeto.id === objeto.id)?.cantidad ?? 0;
+    return objeto.stock - enCarrito;
+  }
+
   agregarObjeto(objeto: ObjetoYermo): void {
-    this.cartService.add(objeto);
+    if (this.stockDisponible(objeto) > 0) { 
+      this.cartService.add(objeto);
+    }
   }
 
   irADetalle(id: number): void {

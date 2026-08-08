@@ -6,7 +6,8 @@ export interface ObjetoYermo {
   categoria: string;
   imagen: string;
   condicion: RatingApi;
-  stock: number; // simulado, igual que en el ejemplo del profe
+  stock: number; 
+  intentosRegateo: number;
 }
 
 export interface RatingApi {
